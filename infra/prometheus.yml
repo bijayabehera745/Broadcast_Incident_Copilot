@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # Placeholder target: Prometheus scraping its own internal metrics.
+  # This proves the full pipeline (config -> scrape -> storage -> Grafana query)
+  # works before we point it at our real telemetry simulator on Day 2.
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
