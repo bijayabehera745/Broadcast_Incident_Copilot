@@ -3,7 +3,7 @@ services:
     image: prom/prometheus:latest
     container_name: broadcast-copilot-prometheus
     ports:
-      - "9090:9090"   # Prometheus UI, exposed for debugging as decided
+      - "9090:9090" # Prometheus UI
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
     command:
@@ -13,6 +13,11 @@ services:
     image: grafana/grafana:latest
     container_name: broadcast-copilot-grafana
     ports:
-      - "3000:3000"   # Grafana UI
+      - "3000:3000" # Grafana UI
+    volumes:
+      - grafana-data:/var/lib/grafana # persists dashboards, data sources, service account tokens across restarts
     depends_on:
       - prometheus
+
+volumes:
+  grafana-data:
